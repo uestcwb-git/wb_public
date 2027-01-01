@@ -1,0 +1,79 @@
+{
+  "compare_gourd_oval_seal_shapes": {
+    "source_sha256": "4d72121a9026df4da250d870f65513158f3b0a72c8b9f08a83f23707ead552fe",
+    "symbols": [
+      "apply_ink_texture",
+      "correlated_noise",
+      "estimate_stroke_width",
+      "roughen_glyph_edges"
+    ]
+  },
+  "compare_new_seal_fonts_full_matrix": {
+    "source_sha256": "f9c15aafa39eed381c6e5177da9d0cd9b20fc2e2acfba13ce30044023db0dd40",
+    "symbols": [
+      "COLORS",
+      "tight_glyph"
+    ]
+  },
+  "compare_square_seal_organic_v4": {
+    "source_sha256": "b9c74643a645212134d4acd80f01fe792b1652a233ce8cfc9adfabe2e0853aec",
+    "symbols": [
+      "SHAPE_SEED",
+      "SIZE",
+      "edge_wave",
+      "eroded_square_mask",
+      "square_fill_mask",
+      "stable_layout_seed"
+    ]
+  },
+  "compare_square_seal_yuan_dense_v5": {
+    "source_sha256": "b8a20cba2dfed0c3f095277a14588e56285f70590164569facca82177051b0e2",
+    "symbols": [
+      "SINGLE_STROKE_GLYPHS",
+      "contact_metrics",
+      "dense_cells",
+      "fit_dense_glyphs",
+      "proportional_target_size"
+    ]
+  },
+  "generate_seal_shortlist": {
+    "source_sha256": "33f20f9b62e1252e1cb9766eed19fc8f261dbaa7cb6bc2929272c883617bfd94",
+    "symbols": [
+      "_dilate_inside_bbox",
+      "actual_size_balance_factors",
+      "actual_size_effective_aspects",
+      "adaptive_target_fill",
+      "balance_factors_from_aspects",
+      "balance_stroke_weights",
+      "candidate_factors",
+      "combine_masks",
+      "expand_mask_x",
+      "interpolate_factors",
+      "layout_candidate_masks",
+      "optical_factor",
+      "render_candidate",
+      "review_tier",
+      "row_seam_gaps",
+      "set_row_seam",
+      "shift_mask",
+      "width_fill_metrics"
+    ]
+  },
+  "seal_typography": {
+    "source_sha256": "27cf80c695e3a17fb466d5d6922d189cfa3f4096bdb8e3684b3b627dcf711d9a",
+    "symbols": [
+      "_close3",
+      "_connected_components",
+      "_mass_span",
+      "_minimum_component_survival",
+      "_morph_rect",
+      "_resize_binary_for_qa",
+      "_significant_components",
+      "_structure_level_metrics",
+      "adjust_to_stroke_weight",
+      "measure_stroke_width",
+      "structure_preservation_report",
+      "to_binary"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "chongxi",
+    "label": "崇羲篆体",
+    "file": "chongxi_seal.otf",
+    "license": "CC-BY-ND-3.0-TW-or-later",
+    "license_source": "https://xiaoxue.iis.sinica.edu.tw/chongxi/copyright.htm",
+    "glyph_bold": 0,
+    "sha256": "b5f52fe62e84b2b18ff4b586d9838d157e05925eca847ecd48c915ba4dcd735a",
+    "download_url": "https://raw.githubusercontent.com/SuperMate-Ai/JFZSKSealScript/main/fonts/chongxi_seal.otf",
+    "download_source_note": "敬峰字体作者公开仓库所附崇羲字体；其许可仍为原作者 CC BY-ND，不能套用该仓库 OFL。"
+  },
+  {
+    "id": "shuowen",
+    "label": "全字库说文解字",
+    "file": "全字库说文解字.ttf",
+    "license": "OGDL-1.0",
+    "license_source": "https://www.cns11643.gov.tw/pageView.jsp?ID=59&SN=&la=0&lang=tw",
+    "glyph_bold": 0,
+    "sha256": "e8501dc9747190936a222576c9b0b6f918ff335afa5696c3fda3acba1a9574e2",
+    "download_url": "https://data.cns11643.gov.tw/download/%E5%AD%97%E5%9E%8B%E4%B8%8B%E8%BC%89%601q%60%E8%AA%AA%E6%96%87%E8%A7%A3%E5%AD%97True%60w%60Type%E5%AD%97%E5%9E%8B/name/ebas927.ttf"
+  },
+  {
+    "id": "jingfeng",
+    "label": "敬峰中山王篆",
+    "file": "JFZSKSealScript_V3.5.ttf",
+    "license": "OFL-1.1",
+    "license_source": "https://github.com/SuperMate-Ai/JFZSKSealScript/blob/main/OFL.txt",
+    "glyph_bold": 3,
+    "sha256": "e54e442249c9f9d3423c32346ce68dc0fa2abc28b8707768217b40127b8882b5"
+  }
+]

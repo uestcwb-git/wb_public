@@ -1,0 +1,8 @@
+崇羲篆體 / Chong Xi Small Seal
+Typeface © Academia Sinica. 2022. All Rights Reserved.
+书写：王心怡；发布：中央研究院小學堂。
+字体文件保持原样，SHA-256 见 fonts.json。
+许可：CC BY-ND 3.0 Taiwan 或后续版本。允许商业利用及原件分发，要求署名，不得改作。
+官方：https://xiaoxue.iis.sinica.edu.tw/chongxi/
+授权：https://xiaoxue.iis.sinica.edu.tw/chongxi/copyright.htm
+条款全文：https://creativecommons.org/licenses/by-nd/3.0/tw/legalcode.zh-hant

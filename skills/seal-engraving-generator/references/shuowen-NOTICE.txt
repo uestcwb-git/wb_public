@@ -1,0 +1,8 @@
+全字庫說文解字 / EBAS，Version 001.000
+字体元数据：Created by CMEX with FontForge 1.0 (http://fontforge.sf.net)
+来源：數位發展部，CNS11643中文標準交換碼全字庫網站，https://www.cns11643.gov.tw。
+此开放资料依政府资料开放授权条款第 1 版（OGDL-1.0）进行公众释出，使用者于遵守条款规定之前提下得利用之。
+授权条款：https://data.gov.tw/license
+网站授权声明：https://www.cns11643.gov.tw/pageView.jsp?ID=59&SN=&la=0&lang=tw
+字体下载页：https://www.cns11643.gov.tw/downloadList.jsp?ID=2&ID2=20
+本包使用既有字体原文件；未完成与官网二进制文件一致性比对。

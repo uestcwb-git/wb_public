@@ -1,0 +1,14 @@
+{
+  "name": "古文字字形查询",
+  "short_name": "古文字",
+  "description": "查询汉字的小篆、大篆、金文、隶书字形（权威著录图片）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ec",
+  "theme_color": "#9a3b26",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

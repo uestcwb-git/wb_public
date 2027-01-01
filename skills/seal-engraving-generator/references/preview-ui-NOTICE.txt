@@ -1,0 +1,2 @@
+Seal Preview UI：由本工具从 Iansui-Regular.ttf 裁出固定预览界面文字，并重命名字体。
+原字体版权及 SIL OFL 1.1 见 iansui-OFL.txt；衍生字体仍按 SIL OFL 1.1 分发。仅用于预览说明，不用于篆书印文。

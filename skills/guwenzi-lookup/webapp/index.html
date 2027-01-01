@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>古文字字形查询 · 篆金隶</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#9a3b26">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="古文字">
+<style>
+  :root {
+    --bg: #f5f2ec;
+    --card: #ffffff;
+    --ink: #2b2620;
+    --sub: #8a8175;
+    --accent: #9a3b26;
+    --accent-soft: #f3e4de;
+    --line: #e6dfd3;
+    --ok: #3e7d4f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--ink);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 60px; }
+
+  header.app { text-align: center; padding: 14px 0 6px; }
+  header.app h1 { font-size: 26px; letter-spacing: 6px; font-weight: 700; }
+  header.app p { color: var(--sub); font-size: 13px; margin-top: 6px; letter-spacing: 1px; }
+
+  .search-box {
+    display: flex; margin-top: 18px; background: var(--card);
+    border: 2px solid var(--line); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(60,50,30,.06);
+  }
+  .search-box input {
+    flex: 1; border: 0; outline: none; font-size: 20px; padding: 14px 16px;
+    background: transparent; color: var(--ink); font-family: serif;
+  }
+  .search-box button {
+    border: 0; background: var(--accent); color: #fff; font-size: 17px;
+    padding: 0 26px; cursor: pointer; letter-spacing: 3px;
+  }
+  .search-box button:active { opacity: .85; }
+  .hint { color: var(--sub); font-size: 12.5px; margin-top: 10px; text-align: center; }
+
+  /* 添加到主屏幕 */
+  .install-row { text-align: center; margin-top: 14px; }
+  .install-btn {
+    display: none; margin: 0 auto; border: 1.5px solid var(--accent);
+    background: var(--accent-soft); color: var(--accent); font-size: 14.5px;
+    padding: 9px 22px; border-radius: 999px; cursor: pointer; letter-spacing: 1px;
+  }
+  .install-btn.show { display: inline-block; }
+
+  /* iOS 引导弹层 */
+  #guide {
+    display: none; position: fixed; inset: 0; z-index: 60;
+    background: rgba(20,16,12,.55); align-items: flex-end; justify-content: center;
+  }
+  #guide.show { display: flex; }
+  .guide-card {
+    background: #fff; width: 100%; max-width: 420px; border-radius: 18px 18px 0 0;
+    padding: 22px 20px 30px; font-size: 15px; line-height: 1.9;
+  }
+  .guide-card h3 { font-size: 17px; margin-bottom: 8px; }
+  .guide-card ol { padding-left: 22px; }
+  .guide-card .gclose {
+    margin-top: 14px; width: 100%; padding: 11px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; font-size: 15px; cursor: pointer;
+  }
+
+  .status { text-align: center; color: var(--sub); padding: 30px 0; font-size: 14px; }
+  .spinner {
+    width: 26px; height: 26px; margin: 0 auto 10px; border-radius: 50%;
+    border: 3px solid var(--line); border-top-color: var(--accent);
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 每个查询字一个块 */
+  .char-block { margin-top: 26px; }
+  .char-head {
+    display: flex; align-items: baseline; gap: 12px;
+    border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 4px;
+  }
+  .char-head .big { font-size: 44px; font-family: "Kaiti SC", "KaiTi", serif; line-height: 1; }
+  .char-head .meta { color: var(--sub); font-size: 13px; }
+
+  section.script { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  section.script h2 { font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
+  section.script h2 .tag {
+    font-size: 11px; color: var(--accent); background: var(--accent-soft);
+    padding: 2px 8px; border-radius: 999px; font-weight: normal;
+  }
+  section.script .note { color: var(--sub); font-size: 12px; margin-top: 4px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .glyph {
+    width: 92px; background: #fbf9f5; border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 6px; text-align: center; cursor: pointer;
+    transition: transform .12s;
+  }
+  .glyph:active { transform: scale(.95); }
+  .glyph img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 6px; }
+  .glyph .cap {
+    font-size: 10px; color: var(--sub); margin-top: 5px; line-height: 1.35;
+    height: 27px; overflow: hidden;
+  }
+  .none { color: var(--sub); font-size: 13.5px; padding: 12px 2px 4px; }
+  .none b { color: var(--ink); }
+
+  /* 全屏查看 */
+  #viewer {
+    display: none; position: fixed; inset: 0; z-index: 50;
+    background: rgba(20,16,12,.94); flex-direction: column;
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  #viewer.show { display: flex; }
+  #viewer img { max-width: 86vw; max-height: 60vh; background: #fff; border-radius: 12px; padding: 14px; }
+  #viewer .vcap { color: #d8cfc2; font-size: 14px; margin-top: 16px; text-align: center; }
+  #viewer .vbtns { display: flex; gap: 12px; margin-top: 20px; }
+  #viewer button {
+    border: 1px solid #6b5f52; background: transparent; color: #e8e0d5;
+    padding: 10px 22px; border-radius: 10px; font-size: 15px; cursor: pointer;
+  }
+  #viewer button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  footer.src {
+    margin-top: 40px; padding-top: 14px; border-top: 1px dashed var(--line);
+    color: var(--sub); font-size: 12px; line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="app">
+    <h1>古文字字形查询</h1>
+    <p>小篆 · 大篆 · 金文 · 隶书</p>
+  </header>
+
+  <div class="search-box">
+    <input id="inp" type="text" placeholder="输入汉字，如：马" autocomplete="off">
+    <button id="btn">查 询</button>
+  </div>
+  <p class="hint">支持一次输入多个字（如姓名、短语），将逐字查询 · 点图片可放大保存</p>
+
+  <div class="install-row">
+    <button class="install-btn" id="installBtn">📲 一键放到手机桌面</button>
+  </div>
+
+  <div id="results"></div>
+
+  <footer class="src">
+    字形数据来源：汉典「字源字形」与「说文解字」栏目，字形图取自《说文解字》《甲骨文合集》《金文编》等专业著录（图下标注出处编号）。<br>
+    说明：金文、大篆、甲骨文皆有出土实物的字才收录，查不到即该字暂无对应古字形，本工具不作仿写冒充。<br>
+    <span style="display:block;text-align:center;margin-top:10px;color:var(--ink);">制作者：轻寒一剪梅</span>
+  </footer>
+</div>
+
+<div id="viewer">
+  <img id="vimg" alt="">
+  <div class="vcap" id="vcap"></div>
+  <div class="vbtns">
+    <button class="primary" id="vsave">保存图片</button>
+    <button id="vclose">关 闭</button>
+  </div>
+</div>
+
+  <div id="guide">
+    <div class="guide-card">
+      <h3>把「古文字」放到桌面</h3>
+      <ol>
+        <li>点击 Safari 底部中间的<b>「分享」按钮</b>（方框加向上箭头 ↑）</li>
+        <li>在菜单里找到并点击<b>「添加到主屏幕」</b></li>
+        <li>点击右上角<b>「添加」</b>即可，桌面会出现图标</li>
+      </ol>
+      <button class="gclose" id="gclose">我知道了</button>
+    </div>
+  </div>
+
+<script>
+/* Service Worker：支持安装到桌面 */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+/* 添加到主屏幕按钮 */
+const installBtn = document.getElementById('installBtn');
+const guide = document.getElementById('guide');
+let deferredPrompt = null;
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+  window.navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+/* 移动端判定：UA 被内嵌浏览器隐藏时，用触屏能力兜底 */
+const isMobile = isIOS || /android|mobile/i.test(navigator.userAgent) ||
+  (navigator.maxTouchPoints > 1 && window.innerWidth < 900);
+
+/* 苹果/安卓手机：引导先跳系统浏览器，再添加到主屏幕 */
+if (isMobile) {
+  const ol = guide.querySelector('ol');
+  if (isIOS) {
+    ol.innerHTML =
+      '<li>如果当前不是在 <b>Safari</b> 中打开（如在微信/APP 内），点右上方 <b>「···」</b> 或系统分享按钮，选择<b>「在 Safari 中打开」</b></li>' +
+      '<li>在 Safari 底部中间点<b>「分享」按钮</b>（方框加向上箭头 ↑）</li>' +
+      '<li>在菜单里点<b>「添加到主屏幕」</b>，再点右上角<b>「添加」</b>即可</li>';
+  } else {
+    ol.innerHTML =
+      '<li>微信/APP 内打开的话，点右上角 <b>「···」</b> 选择<b>「在浏览器打开」</b></li>' +
+      '<li>在浏览器菜单里找到并点击<b>「添加到主屏幕」</b>（或「安装应用」）</li>' +
+      '<li>确认后桌面会出现图标</li>';
+  }
+} else {
+  /* 电脑浏览器 */
+  const ol = guide.querySelector('ol');
+  ol.innerHTML =
+    '<li>点击浏览器地址栏右侧的<b>「安装」图标</b>（或菜单里的「安装应用」）</li>' +
+    '<li>确认后即可像 App 一样打开使用</li>';
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!isStandalone) installBtn.classList.add('show');
+});
+
+// 所有环境只要尚未添加到桌面就显示按钮（点击后按平台给出对应引导）
+if (!isStandalone) installBtn.classList.add('show');
+
+installBtn.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const r = await deferredPrompt.userChoice;
+    if (r.outcome === 'accepted') installBtn.classList.remove('show');
+    deferredPrompt = null;
+  } else {
+    guide.classList.add('show'); // 显示手动添加引导
+  }
+});
+document.getElementById('gclose').addEventListener('click', () => guide.classList.remove('show'));
+guide.addEventListener('click', (e) => { if (e.target === guide) guide.classList.remove('show'); });
+
+const results = document.getElementById('results');
+const inp = document.getElementById('inp');
+const btn = document.getElementById('btn');
+
+const GROUP_ORDER = ['xiaozhuan', 'dazhuan', 'jinwen', 'qinli'];
+
+btn.addEventListener('click', run);
+inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+
+async function run() {
+  const text = inp.value.trim();
+  if (!text) { alert('请先输入汉字'); return; }
+  const chars = Array.from(text).filter((c) => /[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/.test(c)).slice(0, 12);
+  if (!chars.length) { alert('没有识别到汉字'); return; }
+
+  results.innerHTML = '';
+  const status = document.createElement('div');
+  status.className = 'status';
+  status.innerHTML = '<div class="spinner"></div>正在查询「' + chars[0] + '」…';
+  results.appendChild(status);
+
+  for (let i = 0; i < chars.length; i++) {
+    status.innerHTML = '<div class="spinner"></div>正在查询 ' + (i + 1) + ' / ' + chars.length + '：「' + chars[i] + '」…';
+    try {
+      const r = await fetch('/api/char?c=' + encodeURIComponent(chars[i]));
+      const data = await r.json();
+      if (data.error) { renderError(chars[i], data.error); continue; }
+      renderChar(data);
+    } catch (e) {
+      renderError(chars[i], '网络异常，请稍后再试');
+    }
+  }
+  status.remove();
+}
+
+function renderError(ch, msg) {
+  const block = document.createElement('div');
+  block.className = 'char-block';
+  block.innerHTML =
+    '<div class="char-head"><span class="big">' + ch + '</span><span class="meta">查询失败</span></div>' +
+    '<div class="none">' + msg + '</div>';
+  results.appendChild(block);
+}
+
+function renderChar(data) {
+  const block = document.createElement('div');
+  block.className = 'char-block';
+  let html =
+    '<div class="char-head"><span class="big">' + data.char + '</span>' +
+    (data.refChar ? '<span class="meta">《说文》未收此字头，已并入「' + data.refChar + '」的字形</span>' : '') +
+    '</div>';
+
+  // 字源演变（可选展示）
+  if (data.evolution && data.evolution.length) {
+    html += '<section class="script"><h2>字源演变</h2><div class="grid">' +
+      data.evolution.map((e) =>
+        '<div class="glyph" data-src="' + e.src + '" data-cap="' + e.label + '">' +
+        '<img loading="lazy" src="' + e.src + '"><div class="cap">' + e.label + '</div></div>'
+      ).join('') + '</div></section>';
+  }
+
+  const ordered = data.scripts.slice().sort((a, b) =>
+    GROUP_ORDER.indexOf(a.key) - GROUP_ORDER.indexOf(b.key));
+
+  for (const s of ordered) {
+    html += '<section class="script"><h2>' + s.title +
+      ' <span class="tag">' + (s.count ? s.count + ' 个字形' : '暂无') + '</span></h2>' +
+      '<div class="note">' + s.note + '</div>';
+    if (s.count) {
+      html += '<div class="grid">' + s.glyphs.map((g, idx) =>
+        '<div class="glyph" data-src="' + g.src + '" data-cap="' + (g.caption || '') + '">' +
+        '<img loading="lazy" src="' + g.src + '">' +
+        '<div class="cap">' + (g.caption || '字形') + '</div></div>'
+      ).join('') + '</div>';
+    } else {
+      html += '<div class="none">⚠ 该字暂无<b>' + s.title.replace(/（.*/, '') + '</b>字形（古文字需有出土实物收录）</div>';
+    }
+    html += '</section>';
+  }
+  block.innerHTML = html;
+  results.appendChild(block);
+}
+
+/* ---------- 全屏查看与保存 ---------- */
+const viewer = document.getElementById('viewer');
+const vimg = document.getElementById('vimg');
+const vcap = document.getElementById('vcap');
+
+results.addEventListener('click', (e) => {
+  const g = e.target.closest('.glyph');
+  if (!g) return;
+  vimg.src = g.dataset.src;
+  vcap.textContent = g.dataset.cap || '';
+  viewer.classList.add('show');
+});
+document.getElementById('vclose').addEventListener('click', () => viewer.classList.remove('show'));
+viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.classList.remove('show'); });
+
+document.getElementById('vsave').addEventListener('click', async () => {
+  const src = vimg.src;
+  try {
+    const blob = await (await fetch(src)).blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'guwenzi.svg';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  } catch (e) {
+    alert('保存失败，可长按图片选择"存储图像"');
+  }
+});
+</script>
+</body>
+</html>
