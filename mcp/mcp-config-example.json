@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "cst-studio": {
+      "command": "C:/Users/Administrator/.workbuddy/python311/python.exe",
+      "args": ["-m", "cst_mcp.server"],
+      "env": {
+        "CST_PATH": "C:/Program Files (x86)/CST Studio Suite 2024",
+        "CST_VERSION": "2024",
+        "CST_CONNECT_MODE": "manual",
+        "CST_WORK_DIR": "C:/cst_projects",
+        "CST_HWACC_ALLOW_UNVERIFIED_HARDWARE": "1"
+      }
+    },
+    "cst-studio-suite": {
+      "command": "C:/Users/Administrator/.workbuddy/python311/python.exe",
+      "args": ["C:/Users/Administrator/.workbuddy/cst-mcp/CAE-Agent-Hub-CST/MCP/CST/mcp_server.py"],
+      "env": {
+        "CST_INSTALL_ROOT": "C:/Program Files (x86)/CST Studio Suite 2024",
+        "CST_DESIGN_ENVIRONMENT_EXE": "C:/Program Files (x86)/CST Studio Suite 2024/AMD64/CST DESIGN ENVIRONMENT_AMD64.exe",
+        "CST_HWACC_ALLOW_UNVERIFIED_HARDWARE": "1"
+      }
+    }
+  }
+}
